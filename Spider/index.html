@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Utkarsh Tripathi - Spider-Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --spider-red: #e63946;
+      --spider-blue: #1d3557;
+      --spider-dark: #0a0a1a;
+      --spider-light: #f1faee;
+      --spider-accent: #ffd166;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Bangers', 'Poppins', cursive, sans-serif;
+      background-color: var(--spider-dark);
+      color: var(--spider-light);
+      overflow-x: hidden;
+      position: relative;
+      letter-spacing: 1px;
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(230, 57, 70, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(29, 53, 87, 0.15) 0%, transparent 50%);
+      z-index: -1;
+    }
+    
+    
+    /* Spider-web background */
+    .web-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.1;
+      background-image: 
+        radial-gradient(circle, transparent 60%, var(--spider-red) 60%),
+        linear-gradient(45deg, transparent 49%, var(--spider-red) 49%, var(--spider-red) 51%, transparent 51%),
+        linear-gradient(-45deg, transparent 49%, var(--spider-red) 49%, var(--spider-red) 51%, transparent 51%);
+      background-size: 100px 100px;
+    }
+    
+    /* Comic book "POW" elements */
+    .comic-effect {
+      position: absolute;
+      font-family: 'Bangers', cursive;
+      color: var(--spider-accent);
+      font-size: 5rem;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+      text-shadow: 3px 3px 0 var(--spider-red), -3px -3px 0 var(--spider-blue);
+      animation: comicPop 1s ease-out;
+    }
+    
+    @keyframes comicPop {
+      0% { transform: scale(0.1) rotate(-20deg); opacity: 0; }
+      50% { transform: scale(1.2) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); opacity: 0; }
+    }
+    
+    /* Animated Spider-Man Character */
+    .spiderman-character {
+      position: fixed;
+      width: 150px;
+      height: 200px;
+      right: 50px;
+      bottom: 50px;
+      z-index: 5;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 150"><path d="M50,10 C60,10 70,20 70,30 C70,40 60,50 50,50 C40,50 30,40 30,30 C30,20 40,10 50,10 Z" fill="%23e63946"/><path d="M50,50 L50,70 C50,80 60,90 70,90 L70,120 C70,130 60,140 50,140 C40,140 30,130 30,120 L30,90 C40,90 50,80 50,70 Z" fill="%23e63946"/><path d="M20,40 L30,50 L20,60" stroke="%231d3557" stroke-width="3" fill="none"/><path d="M80,40 L70,50 L80,60" stroke="%231d3557" stroke-width="3" fill="none"/><circle cx="40" cy="25" r="3" fill="%231d3557"/><circle cx="60" cy="25" r="3" fill="%231d3557"/><path d="M40,35 L60,35" stroke="%231d3557" stroke-width="2"/></svg>');
+      background-repeat: no-repeat;
+      transition: transform 0.3s ease;
+      animation: spidermanBounce 2s infinite ease-in-out;
+    }
+    
+    .spiderman-character:hover {
+      transform: scale(1.1);
+      animation: none;
+    }
+    
+    @keyframes spidermanBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    /* Web shooting effect */
+    .web-shoot {
+      position: absolute;
+      width: 100px;
+      height: 3px;
+      background: white;
+      transform-origin: 0 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 4;
+    }
+    
+    /* Header with spider-logo */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(10, 10, 26, 0.7);
+      border-bottom: 1px solid rgba(230, 57, 70, 0.3);
+    }
+    
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--spider-red);
+      position: relative;
+      padding-left: 40px;
+    }
+    
+    .logo::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 10C30 10 20 30 20 50C20 70 30 90 50 90C70 90 80 70 80 50C80 30 70 10 50 10ZM50 30C60 30 65 40 65 50C65 60 60 70 50 70C40 70 35 60 35 50C35 40 40 30 50 30Z" fill="%23e63946"/><path d="M50 10L50 30M50 70L50 90M10 50L30 50M70 50L90 50" stroke="%23e63946" stroke-width="5" stroke-linecap="round"/></svg>');
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+    
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+    
+    nav a {
+      color: var(--spider-light);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: all 0.3s ease;
+      font-family: 'Bangers', cursive;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--spider-red);
+      transition: width 0.3s ease;
+    }
+    
+    nav a:hover {
+      color: var(--spider-red);
+    }
+    
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    /* Hero Section with Spider-Man theme */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-content {
+      display: flex;
+      align-items: center;
+      gap: 5rem;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .hero-text {
+      flex: 1;
+      position: relative;
+    }
+    
+    .hero-text h1 {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      font-family: 'Bangers', cursive;
+      text-transform: uppercase;
+      color: var(--spider-light);
+      text-shadow: 3px 3px 0 var(--spider-red), -3px -3px 0 var(--spider-blue);
+    }
+    
+    .hero-text h1 span {
+      display: block;
+      color: var(--spider-red);
+      text-shadow: 3px 3px 0 var(--spider-blue);
+    }
+    
+    .hero-text p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      position: relative;
+      padding-left: 20px;
+      border-left: 4px solid var(--spider-red);
+    }
+    
+    .hero-image {
+      position: relative;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+    
+    .avatar {
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--spider-red);
+      box-shadow: 
+        0 0 30px rgba(230, 57, 70, 0.5),
+        0 0 60px rgba(29, 53, 87, 0.5);
+      transform: perspective(1000px) rotateY(-15deg);
+      transition: all 0.5s ease;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .avatar:hover {
+      transform: perspective(1000px) rotateY(0deg);
+      box-shadow: 
+        0 0 50px rgba(230, 57, 70, 0.7),
+        0 0 90px rgba(29, 53, 87, 0.7);
+    }
+    
+    /* Spider-web decoration on avatar */
+    .avatar::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: -30px;
+      right: -30px;
+      bottom: -30px;
+      border: 3px solid var(--spider-red);
+      border-radius: 50%;
+      z-index: -1;
+      opacity: 0.5;
+      animation: pulse 3s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.5; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+      100% { transform: scale(0.95); opacity: 0.5; }
+    }
+    
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    
+    .btn {
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      font-size: 1rem;
+      font-family: 'Bangers', cursive;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-primary {
+      background: var(--spider-red);
+      color: var(--spider-light);
+      box-shadow: 0 4px 15px rgba(230, 57, 70, 0.5);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(230, 57, 70, 0.7);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: var(--spider-red);
+      border: 2px solid var(--spider-red);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(230, 57, 70, 0.1);
+    }
+    
+    /* About Section with comic book style */
+    #about {
+      padding: 5rem 5%;
+      background: rgba(29, 53, 87, 0.3);
+      position: relative;
+      border-top: 3px solid var(--spider-red);
+      border-bottom: 3px solid var(--spider-red);
+    }
+    
+    .section-title {
+      font-size: 3rem;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+      font-family: 'Bangers', cursive;
+      color: var(--spider-red);
+      text-shadow: 2px 2px 0 var(--spider-blue);
+      letter-spacing: 2px;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 50%;
+      height: 4px;
+      background: var(--spider-red);
+      border-radius: 2px;
+    }
+    
+    .about-content {
+      display: flex;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .about-text {
+      flex: 1;
+    }
+    
+    .about-text p {
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+      font-size: 1.1rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 5px solid var(--spider-red);
+      position: relative;
+    }
+    
+    .about-text p::before {
+      content: '"';
+      position: absolute;
+      font-size: 4rem;
+      color: var(--spider-red);
+      opacity: 0.2;
+      top: -20px;
+      left: 10px;
+      font-family: serif;
+    }
+    
+    .about-skills {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2rem;
+      border-radius: 10px;
+      border: 2px solid var(--spider-red);
+    }
+    
+    .skill-item {
+      margin-bottom: 1.5rem;
+    }
+    
+    .skill-name {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-family: 'Bangers', cursive;
+      color: var(--spider-red);
+      letter-spacing: 1px;
+    }
+    
+    .skill-bar {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .skill-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 5px,
+        rgba(230, 57, 70, 0.2) 5px,
+        rgba(230, 57, 70, 0.2) 10px
+      );
+    }
+    
+    .skill-progress {
+      height: 100%;
+      background: linear-gradient(90deg, var(--spider-blue), var(--spider-red));
+      border-radius: 5px;
+      transition: width 1s ease;
+      position: relative;
+      z-index: 2;
+    }
+    
+    /* Projects Section with comic panels */
+    #projects {
+      padding: 5rem 5%;
+      position: relative;
+      background: rgba(10, 10, 26, 0.7);
+    }
+    
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .project-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 2px solid var(--spider-red);
+      position: relative;
+    }
+    
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(230, 57, 70, 0.1),
+        rgba(230, 57, 70, 0.1) 1px,
+        transparent 1px,
+        transparent 5px
+      );
+      pointer-events: none;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(230, 57, 70, 0.3);
+      border-color: var(--spider-accent);
+    }
+    
+    .project-image {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .project-image::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(0deg, rgba(29, 53, 87, 0.3), transparent);
+    }
+    
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .project-card:hover .project-image img {
+      transform: scale(1.1);
+    }
+    
+    .project-info {
+      padding: 1.5rem;
+    }
+    
+    .project-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--spider-red);
+      font-family: 'Bangers', cursive;
+      letter-spacing: 1px;
+    }
+    
+    .project-info p {
+      margin-bottom: 1rem;
+      opacity: 0.8;
+    }
+    
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .project-tag {
+      background: rgba(230, 57, 70, 0.2);
+      color: var(--spider-accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      border: 1px solid var(--spider-red);
+    }
+    
+    .project-links {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .project-links a {
+      color: var(--spider-light);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.3s ease;
+      font-family: 'Bangers', cursive;
+      letter-spacing: 1px;
+    }
+    
+    .project-links a:hover {
+      color: var(--spider-red);
+    }
+    
+    /* Contact Section with spider-web form */
+    #contact {
+      padding: 5rem 5%;
+      background: rgba(29, 53, 87, 0.3);
+      position: relative;
+      border-top: 3px solid var(--spider-red);
+    }
+    
+    .contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4rem;
+    }
+    
+    .contact-info {
+      flex: 1;
+    }
+    
+    .contact-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: var(--spider-red);
+      font-family: 'Bangers', cursive;
+      letter-spacing: 1px;
+    }
+    
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--spider-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--spider-light);
+      flex-shrink: 0;
+    }
+    
+    .contact-form {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2rem;
+      border-radius: 15px;
+      border: 2px solid var(--spider-red);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .contact-form::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background-image: 
+        radial-gradient(circle, transparent 60%, var(--spider-red) 60%),
+        linear-gradient(45deg, transparent 49%, var(--spider-red) 49%, var(--spider-red) 51%, transparent 51%),
+        linear-gradient(-45deg, transparent 49%, var(--spider-red) 49%, var(--spider-red) 51%, transparent 51%);
+      background-size: 100px 100px;
+      opacity: 0.1;
+      animation: webMove 30s linear infinite;
+      z-index: -1;
+    }
+    
+    @keyframes webMove {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--spider-red);
+      font-family: 'Bangers', cursive;
+      letter-spacing: 1px;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--spider-red);
+      border-radius: 8px;
+      color: var(--spider-light);
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--spider-accent);
+      box-shadow: 0 0 10px rgba(230, 57, 70, 0.5);
+    }
+    
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+    
+    /* Footer with spider logo */
+    footer {
+      padding: 2rem 5%;
+      text-align: center;
+      background: rgba(10, 10, 26, 0.8);
+      border-top: 3px solid var(--spider-red);
+      position: relative;
+    }
+    
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .social-link {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(230, 57, 70, 0.2);
+      color: var(--spider-light);
+      transition: all 0.3s ease;
+      font-size: 1.3rem;
+      border: 2px solid var(--spider-red);
+    }
+    
+    .social-link:hover {
+      background: var(--spider-red);
+      transform: translateY(-5px) scale(1.1);
+    }
+    
+    .copyright {
+      opacity: 0.7;
+      font-family: 'Bangers', cursive;
+      letter-spacing: 1px;
+    }
+    
+    /* Spider-man thwip effect */
+    .thwip-line {
+      position: absolute;
+      background: var(--spider-red);
+      height: 3px;
+      transform-origin: 0 0;
+      z-index: 100;
+      pointer-events: none;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-content, .about-content, .contact-container {
+        flex-direction: column;
+      }
+      
+      .hero-image {
+        order: -1;
+      }
+      
+      .avatar {
+        width: 250px;
+        height: 250px;
+      }
+      
+      .spiderman-character {
+        display: none;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      nav {
+        gap: 1rem;
+      }
+      
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+      
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .section-title {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Spider-web background -->
+  <div class="web-background"></div>
+  
+  <!-- Animated Spider-Man Character -->
+  <div class="spiderman-character" id="spiderman"></div>
+  
+  <!-- Header -->
+  <header>
+    <div class="logo">Utkarsh Tripathi</div>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="fade-in"><span>With great power</span>comes great code</h1>
+        <p class="fade-in delay-1">I'm your friendly neighborhood Java Developer & SEO Expert, swinging through the digital world to create amazing web experiences.</p>
+        <div class="hero-btns fade-in delay-2">
+          <button class="btn btn-primary" onclick="thwipEffect()">View My Work</button>
+          <button class="btn btn-secondary" onclick="downloadCV()">Download CV</button>
+        </div>
+      </div>
+      <div class="hero-image fade-in delay-1">
+        <img src="utkarsh.jpg" alt="Utkarsh Tripathi" class="avatar">
+      </div>
+    </div>
+  </section>
+  
+  <!-- About Section -->
+  <section id="about">
+    <div class="about-content">
+      <div class="about-text">
+        <h2 class="section-title fade-in">About Me</h2>
+        <p class="fade-in delay-1">By day, I'm Utkarsh Tripathi, a passionate developer with expertise in Java, SEO optimization, Prompt-Engineering, and cloud technologies. By night... well, I'm still coding, just with more coffee.</p>
+        <p class="fade-in delay-2">My spider-sense (aka problem-solving skills) helps me create efficient, scalable solutions that would make even J.A.R.V.I.S. proud.</p>
+      </div>
+      <div class="about-skills fade-in delay-3">
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Java</span>
+            <span>70%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 70%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Wordpress/Html/Css</span>
+            <span>90%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 85%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Prompt-Engineering</span>
+            <span>80%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 80%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Cloud</span>
+            <span>75%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 75%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title fade-in">My Projects</h2>
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card fade-in delay-1">
+          <div class="project-image">
+            <img src="unique.jpg" alt="Project 1">
+          </div>
+          <div class="project-info">
+            <h3>Uneako Official Website</h3>
+            <p>Uneako inspires innovation by blending creativity with cutting-edge technology.</p>
+            <div class="project-tags">
+              <span class="project-tag">Wordpress</span>
+              <span class="project-tag">Html</span>
+              <span class="project-tag">Css</span>
+            </div>
+            <div class="project-links">
+              <a href="https://uneako.com/"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Project 2 -->
+        <div class="project-card fade-in delay-2">
+          <div class="project-image">
+            <img src="pipeline.jpg" alt="Project 2">
+          </div>
+          <div class="project-info">
+            <h3>MeghDoot-Cloud Storage Bucket</h3>
+            <p>A cloud-based Python application that securely stores and manages records using PostgreSQL.</p>
+            <div class="project-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">PostgreSql</span>
+              <span class="project-tag">Microsoft-Azure</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/tipticloud/devops"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Project 3 -->
+        <div class="project-card fade-in delay-3">
+          <div class="project-image">
+            <img src="advance.jpg" alt="Project 3">
+          </div>
+          <div class="project-info">
+            <h3>Student Management Record Advance Java</h3>
+            <p>A student management system built with advanced Java, Hibernate, and PostgreSQL for efficient data handling.</p>
+            <div class="project-tags">
+              <span class="project-tag">Advance Java</span>
+              <span class="project-tag">Hibernate</span>
+              <span class="project-tag">PostgreSQL</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/tipticloud/Advance-Java-Project"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="contact-container">
+      <div class="contact-info fade-in">
+        <h2 class="section-title">Get In Touch</h2>
+        <h3>My spider-sense is tingling!</h3>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div>
+              <h4>Email</h4>
+              <p>utripathi063@gmail.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div>
+              <h4>Phone</h4>
+              <p>+91 9910366081</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div>
+              <h4>Location</h4>
+              <p>New Delhi, India</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form fade-in delay-1">
+        <form id="webForm">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="fade-in delay-2">
+    <div class="social-links">
+      <a href="https://github.com/tipticloud" class="social-link"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/utkarsh-tripathi-0058a1278" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://www.instagram.com/utkarshh_25/?hl=en" class="social-link"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p class="copyright">© 2025 Utkarsh Tripathi. All rights reserved. <br> "With great power comes great responsibility"</p>
+  </footer>
+
+  <script>
+    // Create comic book "POW" effect
+    function createComicEffect(x, y, text) {
+      const effect = document.createElement('div');
+      effect.className = 'comic-effect';
+      effect.textContent = text;
+      effect.style.left = `${x}px`;
+      effect.style.top = `${y}px`;
+      document.body.appendChild(effect);
+      
+      // Remove after animation
+      setTimeout(() => {
+        effect.remove();
+      }, 1000);
+    }
+    
+    // Spider-man web shooting effect
+    function shootWeb(fromX, fromY, toX, toY) {
+      const web = document.createElement('div');
+      web.className = 'web-shoot';
+      
+      // Calculate length and angle
+      const length = Math.sqrt(Math.pow(toX - fromX, 2) + Math.pow(toY - fromY, 2));
+      const angle = Math.atan2(toY - fromY, toX - fromX) * 180 / Math.PI;
+      
+      // Style the web
+      web.style.width = `${length}px`;
+      web.style.left = `${fromX}px`;
+      web.style.top = `${fromY}px`;
+      web.style.transform = `rotate(${angle}deg)`;
+      web.style.opacity = '1';
+      web.style.transition = 'opacity 0.5s ease';
+      
+      document.body.appendChild(web);
+      
+      // Animate
+      setTimeout(() => {
+        web.style.opacity = '0';
+        
+        // Remove web after animation
+        setTimeout(() => {
+          web.remove();
+        }, 500);
+      }, 500);
+    }
+    
+    // Spider-man character interaction
+    const spiderman = document.getElementById('spiderman');
+    
+    spiderman.addEventListener('mouseenter', function() {
+      // Shoot webs to random points on the page
+      const spidermanRect = spiderman.getBoundingClientRect();
+      const spidermanX = spidermanRect.left + spidermanRect.width / 2;
+      const spidermanY = spidermanRect.top + spidermanRect.height / 2;
+      
+      // Shoot 3 webs in different directions
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          const targetX = Math.random() * window.innerWidth;
+          const targetY = Math.random() * window.innerHeight;
+          shootWeb(spidermanX, spidermanY, targetX, targetY);
+        }, i * 300);
+      }
+    });
+    
+    // Spider-man thwip effect
+    function thwipEffect() {
+      // Create web line
+      const line = document.createElement('div');
+      line.className = 'thwip-line';
+      
+      // Start point (button position)
+      const button = document.querySelector('.btn-primary');
+      const buttonRect = button.getBoundingClientRect();
+      const startX = buttonRect.left + buttonRect.width / 2;
+      const startY = buttonRect.top + buttonRect.height / 2;
+      
+      // End point (random position)
+      const endX = startX + (Math.random() * 200 - 100);
+      const endY = startY - Math.random() * 300;
+      
+      // Calculate length and angle
+      const length = Math.sqrt(Math.pow(endX - startX, 2) + Math.pow(endY - startY, 2));
+      const angle = Math.atan2(endY - startY, endX - startX) * 180 / Math.PI;
+      
+      // Style the line
+      line.style.width = `${length}px`;
+      line.style.left = `${startX}px`;
+      line.style.top = `${startY}px`;
+      line.style.transform = `rotate(${angle}deg)`;
+      line.style.opacity = '1';
+      
+      document.body.appendChild(line);
+      
+      // Animate
+      setTimeout(() => {
+        line.style.opacity = '0';
+        line.style.transition = 'opacity 0.5s ease';
+        
+        // Create comic effect
+        createComicEffect(endX, endY, 'THWIP!');
+        
+        // Remove line after animation
+        setTimeout(() => {
+          line.remove();
+        }, 500);
+      }, 100);
+      
+      // Scroll to projects after effect
+      setTimeout(() => {
+        document.querySelector('#projects').scrollIntoView({
+          behavior: 'smooth'
+        });
+      }, 300);
+    }
+    
+    // Download CV function
+    function downloadCV() {
+      createComicEffect(
+        document.querySelector('.btn-secondary').getBoundingClientRect().left + 50,
+        document.querySelector('.btn-secondary').getBoundingClientRect().top - 30,
+        'ZIP!'
+      );
+      
+      // Simulate download
+      const link = document.createElement('a');
+      link.href = 'Utkarsh_Resume.pdf';
+      link.download = 'Utkarsh_Tripathi_Resume.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+    
+    // Form submission
+    document.getElementById('webForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      createComicEffect(
+        e.target.getBoundingClientRect().left + e.target.offsetWidth / 2,
+        e.target.getBoundingClientRect().top,
+        'SENT!'
+      );
+      
+      // Reset form
+      e.target.reset();
+      
+      // Show success message
+      alert("Message sent! I'll get back to you faster than Spider-Man can swing across Manhattan!");
+    });
+    
+    // Add comic effects on click
+    document.addEventListener('click', function(e) {
+      if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A') {
+        const texts = ['POW!', 'BAM!', 'ZAP!', 'BOOM!', 'WHAM!'];
+        const randomText = texts[Math.floor(Math.random() * texts.length)];
+        createComicEffect(e.clientX, e.clientY, randomText);
+      }
+    });
+    
+    // Smooth scroll for navigation
+    document.querySelectorAll('header nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        // Create web line animation
+        thwipEffect();
+        
+        // Scroll after a delay to see the animation
+        setTimeout(() => {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }, 300);
+      });
+    });
+    
+    // Animate skill bars on scroll
+    const animateSkills = () => {
+      const skillBars = document.querySelectorAll('.skill-progress');
+      skillBars.forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0';
+        setTimeout(() => {
+          bar.style.width = width;
+        }, 100);
+      });
+    };
+    
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+          if (entry.target.id === 'about') {
+            animateSkills();
+          }
+          
+          // Add comic effect when section comes into view
+          if (entry.target.id !== 'hero') {
+            createComicEffect(
+              entry.target.getBoundingClientRect().left + 50,
+              entry.target.getBoundingClientRect().top + 50,
+              'BOOM!'
+            );
+          }
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('section').forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
